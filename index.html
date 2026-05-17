@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>바티칸 박물관 가족 관람 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:#F9F4EC; --parchment:#EDE4D3; --terracotta:#C0614A;
+  --gold:#B8963E; --gold-light:#D4AF5A; --dark:#2C1810;
+  --mid:#5C3A28; --olive:#7A8B5A; --blue:#4A6B7C; --shadow:rgba(44,24,16,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--cream);font-family:'Noto Sans KR',sans-serif;color:var(--dark)}
+.hero{background:var(--dark);padding:52px 24px 44px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23B8963E' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E")}
+.hero-badge{display:inline-block;background:var(--terracotta);color:white;font-size:11px;font-weight:700;letter-spacing:3px;padding:6px 16px;border-radius:2px;margin-bottom:18px;position:relative}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(26px,7vw,50px);color:var(--gold-light);line-height:1.15;margin-bottom:8px;position:relative}
+.hero-sub{color:var(--parchment);font-size:13px;letter-spacing:1px;margin-bottom:24px;position:relative;opacity:.8}
+.hero-info{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;position:relative}
+.hi{background:rgba(255,255,255,.08);border:1px solid rgba(184,150,62,.3);border-radius:8px;padding:10px 16px;color:white;font-size:11px;text-align:center}
+.hi .ic{font-size:18px;display:block;margin-bottom:3px}
+.hi .lb{color:var(--gold-light);font-weight:700;font-size:10px;letter-spacing:1px;display:block;margin-bottom:1px}
+.wrap{max-width:800px;margin:0 auto;padding:0 14px 60px}
+.tipbox{color:white;border-radius:12px;padding:18px 20px;margin:24px 0;display:flex;gap:12px;align-items:flex-start}
+.tipbox .ic{font-size:26px;flex-shrink:0;margin-top:1px}
+.tipbox h3{font-size:13px;font-weight:700;margin-bottom:5px}
+.tipbox p{font-size:12px;line-height:1.7;opacity:.92}
+.route{background:var(--parchment);border-radius:12px;padding:18px 20px;margin:0 0 28px;border:1px solid rgba(184,150,62,.22)}
+.route h3{font-size:12px;font-weight:700;color:var(--mid);letter-spacing:1px;margin-bottom:12px}
+.rflow{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:11px}
+.rs{background:white;border:1.5px solid var(--gold);border-radius:20px;padding:4px 10px;color:var(--mid);font-weight:600;white-space:nowrap}
+.ra{color:var(--gold);font-size:13px}
+.sz{display:flex;align-items:center;gap:11px;margin:32px 0 14px}
+.zl{width:38px;height:38px;background:var(--dark);color:var(--gold-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:19px;font-weight:700;flex-shrink:0}
+.zi h2{font-size:17px;font-weight:700;color:var(--dark)}
+.zi p{font-size:11px;color:var(--mid);margin-top:2px;opacity:.7}
+/* CARD */
+.card{background:white;border-radius:14px;margin-bottom:12px;overflow:hidden;box-shadow:0 2px 12px var(--shadow);border:1px solid rgba(184,150,62,.13);cursor:pointer;transition:box-shadow .2s}
+.card:hover{box-shadow:0 4px 20px rgba(44,24,16,.18)}
+.ch{padding:14px 16px;display:flex;align-items:center;gap:11px}
+.cem{font-size:26px;flex-shrink:0}
+.ctw{flex:1}
+.ct{font-size:15px;font-weight:700;color:var(--dark);line-height:1.3}
+.cs{font-size:11px;color:var(--terracotta);font-weight:600;letter-spacing:.4px;margin-top:2px}
+.ctog{color:var(--gold);font-size:19px;transition:transform .25s;flex-shrink:0;line-height:1}
+.card.open .ctog{transform:rotate(45deg)}
+.cb{display:none;padding:0 16px 16px;border-top:1px dashed var(--parchment)}
+.card.open .cb{display:block}
+/* ART IMAGE */
+.art-img{width:100%;border-radius:10px;margin-top:12px;overflow:hidden;background:var(--parchment)}
+.art-img svg{width:100%;height:auto;display:block;border-radius:10px}
+.art-credit{font-size:9px;color:var(--mid);opacity:.45;text-align:right;margin-top:3px}
+/* BLOCKS */
+.lb,.sb,.pb{border-radius:8px;padding:11px 13px;margin-top:11px;font-size:12.5px;line-height:1.75}
+.lb{background:#FDF6EE;border-left:3px solid var(--gold)}
+.sb{background:#F2F7FA;border-left:3px solid var(--blue)}
+.pb{background:#F3FAF0;border-left:3px solid var(--olive)}
+.bl{font-size:9.5px;font-weight:700;letter-spacing:2px;margin-bottom:5px;display:block}
+.lb .bl{color:var(--gold)}.sb .bl{color:var(--blue)}.pb .bl{color:var(--olive)}
+.star{display:inline-flex;align-items:center;gap:3px;background:var(--gold);color:white;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:7px}
+.sc{background:var(--dark);border-radius:14px;padding:18px;margin-top:14px;color:white}
+.sc h4{font-family:'Playfair Display',serif;color:var(--gold-light);font-size:15px;margin-bottom:12px;text-align:center}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.si{background:rgba(255,255,255,.07);border-radius:8px;padding:9px 7px;text-align:center;font-size:10.5px;color:rgba(255,255,255,.85);line-height:1.4}
+.si .n{font-size:16px;display:block;margin-bottom:3px}
+.si.hl{background:rgba(184,150,62,.25);border:1px solid var(--gold)}
+footer{text-align:center;padding:28px 14px;font-size:10px;color:var(--mid);opacity:.45;letter-spacing:1px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">🏛 우리 가족 여행 가이드</div>
+  <div class="hero-title">바티칸 박물관</div>
+  <div class="hero-sub">Vatican Museums · 2026년 8월</div>
+  <div class="hero-info">
+    <div class="hi"><span class="ic">⏰</span><span class="lb">입장시간</span>08:00 오픈 · 30분 전 도착</div>
+    <div class="hi"><span class="ic">🎟</span><span class="lb">예약</span>홈페이지 패스트 트랙</div>
+    <div class="hi"><span class="ic">📍</span><span class="lb">동선</span>회화관→정원→시스티나</div>
+  </div>
+</div>
+
+<div class="wrap">
+<div class="tipbox" style="background:var(--terracotta);margin-top:24px">
+  <div class="ic">💡</div>
+  <div><h3>입장 전 꿀팁</h3><p>피냐 정원에서 쿠폴라(돔)가 보이는 곳에서 인증샷 먼저! 지도의 방은 <strong>끝에서 뒤돌아보기</strong>가 포인트예요. 시스티나 성당 안은 사진 금지!</p></div>
+</div>
+
+<div class="route">
+  <h3>📌 관람 동선</h3>
+  <div class="rflow">
+    <span class="rs">📸 피냐 정원</span><span class="ra">→</span>
+    <span class="rs">🖼 A. 회화관</span><span class="ra">→</span>
+    <span class="rs">🌿 B. 솔방울 정원</span><span class="ra">→</span>
+    <span class="rs">🗿 C. 팔각의 정원</span><span class="ra">→</span>
+    <span class="rs">🗺 지도의 방</span><span class="ra">→</span>
+    <span class="rs">🎨 D. 서명의 방</span><span class="ra">→</span>
+    <span class="rs">⛪ E. 시스티나 성당</span>
+  </div>
+</div>
+
+<!-- ══ A. 회화관 ══ -->
+<div class="sz"><div class="zl">A</div><div class="zi"><h2>피나코티카 회화관</h2><p>중세 · 르네상스 · 바로크 회화</p></div></div>
+
+<div class="card" onclick="toggle(this)">
+  <div class="ch"><div class="cem">✨</div><div class="ctw"><div class="ct">그리스도의 변용 <span class="star">⭐ 필수</span></div><div class="cs">라파엘로 · 1520 · 르네상스 최대 걸작</div></div><div class="ctog">+</div></div>
+  <div class="cb">
+    <div class="art-img">
+      <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="t1" cx="50%" cy="30%" r="48%"><stop offset="0%" stop-color="#F5E6A0"/><stop offset="55%" stop-color="#C8943A"/><stop offset="100%" stop-color="#2C1810"/></radialGradient>
+          <radialGradient id="t2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff" stop-opacity=".85"/><stop offset="100%" stop-color="#F5E6A0" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="280" fill="url(#t1)"/>
+        <ellipse cx="200" cy="82" rx="68" ry="68" fill="url(#t2)"/>
+        <!-- 예수 (공중부양) -->
+        <ellipse cx="200" cy="54" rx="14" ry="14" fill="#FFFDE0"/>
+        <line x1="200" y1="68" x2="200" y2="100" stroke="#D4AF5A" stroke-width="4.5"/>
+        <line x1="172" y1="82" x2="228" y2="82" stroke="#D4AF5A" stroke-width="3.5"/>
+        <line x1="200" y1="100" x2="183" y2="125" stroke="#D4AF5A" stroke-width="3"/>
+        <line x1="200" y1="100" x2="217" y2="125" stroke="#D4AF5A" stroke-width="3"/>
+        <!-- 모세 / 엘리야 -->
+        <ellipse cx="150" cy="76" rx="11" ry="11" fill="#C8943A"/><line x1="150" y1="87" x2="150" y2="116" stroke="#7A5C2A" stroke-width="3"/>
+        <ellipse cx="250" cy="76" rx="11" ry="11" fill="#C8943A"/><line x1="250" y1="87" x2="250" y2="116" stroke="#7A5C2A" stroke-width="3"/>
+        <!-- 아래 사람들 -->
+        <line x1="60" y1="136" x2="340" y2="136" stroke="#D4AF5A" stroke-width=".8" stroke-opacity=".35" stroke-dasharray="7,4"/>
+        <ellipse cx="108" cy="166" rx="9" ry="9" fill="#A07040"/><line x1="108" y1="175" x2="106" y2="200" stroke="#7A5C2A" stroke-width="2.5"/>
+        <ellipse cx="142" cy="155" rx="9" ry="9" fill="#A07040"/><line x1="142" y1="164" x2="140" y2="189" stroke="#7A5C2A" stroke-width="2.5"/>
+        <ellipse cx="176" cy="163" rx="9" ry="9" fill="#A07040"/><line x1="176" y1="172" x2="174" y2="197" stroke="#7A5C2A" stroke-width="2.5"/>
+        <ellipse cx="222" cy="158" rx="9" ry="9" fill="#A07040"/><line x1="222" y1="167" x2="220" y2="192" stroke="#7A5C2A" stroke-width="2.5"/>
+        <ellipse cx="258" cy="166" rx="9" ry="9" fill="#A07040"/><line x1="258" y1="175" x2="256" y2="200" stroke="#7A5C2A" stroke-width="2.5"/>
+        <ellipse cx="292" cy="158" rx="9" ry="9" fill="#A07040"/><line x1="292" y1="167" x2="290" y2="192" stroke="#7A5C2A" stroke-width="2.5"/>
+        <!-- 악령들린 아이 -->
+        <ellipse cx="192" cy="243" rx="22" ry="11" fill="#8B6040" transform="rotate(-12,192,243)"/>
+        <ellipse cx="178" cy="237" rx="9" ry="9" fill="#A07040"/>
+        <text x="200" y="272" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#FFE090" font-style="italic">Transfigurazione · Raffaello Sanzio, 1516–1520</text>
+      </svg>
+    </div>
+    <div class="art-credit">일러스트 재현 · 원작: Pinacoteca Vaticana</div>
+    <div class="lb"><span class="bl">👀 어떻게 생겼나요</span>그림이 위·아래 두 세계로 나뉘어요. <strong>위쪽</strong>은 공중에 뜬 예수님과 모세·엘리야. <strong>아래쪽</strong>은 악령 든 아이를 고치지 못해 혼란에 빠진 사람들.</div>
+    <div class="sb"><span class="bl">📖 스토리</span>라파엘로의 마지막 작품. 37세 성금요일에 사망 — 태어난 날(4월 6일)과 같은 날이에요. 장례 행렬에 화가 100명이 따랐고, 관 앞에 이 그림이 놓였어요. 오랫동안 <strong>세상에서 가장 유명한 그림</strong>으로 꼽혔고, 나폴레옹도 탐내서 1797년 파리로 가져갔다가 1815년 반환됐어요. 그림의 위 세계는 신성·평온, 아래는 인간의 고통 — 이 강렬한 대비가 핵심이에요.</div>
+    <div class="pb"><span class="bl">🔍 찾아봐요</span>예수님 좌우 인물이 누구인지 맞혀봐요! (모세 / 엘리야). 오른쪽 하단에 무언가를 열심히 받아쓰는 사람 보이시나요? — 이 기적을 복음으로 기록한 <strong>성 마태</strong>예요. 밝게 빛나는 여인은 믿음을 상징하고, 왼편 9명의 제자들은 어둠 속에 있어요 — 믿음이 약해서 기적을 일으키지 못했다는 의미예요.</div>
+  </div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+  <div class="ch"><div class="cem">🕯️</div><div class="ctw"><div class="ct">그리스도 매장</div><div class="cs">카라바조 · 1604 · 극적인 빛의 마법사</div></div><div class="ctog">+</div></div>
+  <div class="cb">
+    <div class="art-img">
+      <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="c1" cx="40%" cy="48%" r="45%"><stop offset="0%" stop-color="#E8C870" stop-opacity=".32"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="280" fill="#060302"/>
+        <rect width="400" height="280" fill="url(#c1)"/>
+        <!-- 예수 시신 (가로) -->
+        <rect x="55" y="140" width="215" height="22" rx="9" fill="#D4A870" opacity=".92"/>
+        <ellipse cx="75" cy="140" rx="17" ry="17" fill="#C89858"/>
+        <line x1="92" y1="143" x2="128" y2="162" stroke="#C89858" stroke-width="7" stroke-linecap="round"/>
+        <!-- 니고데모 (받침) -->
+        <ellipse cx="75" cy="195" rx="13" ry="13" fill="#8B6040"/>
+        <line x1="75" y1="208" x2="75" y2="245" stroke="#6B4A30" stroke-width="3.5"/>
+        <!-- 사도 요한 -->
+        <ellipse cx="178" cy="106" rx="11" ry="11" fill="#8B6040"/>
+        <line x1="178" y1="117" x2="174" y2="140" stroke="#6B4A30" stroke-width="3"/>
+        <!-- 막달라 마리아 -->
+        <ellipse cx="245" cy="100" rx="11" ry="11" fill="#9B7050"/>
+        <line x1="245" y1="111" x2="245" y2="140" stroke="#7A5A40" stroke-width="3"/>
+        <!-- 성모 마리아 (절규) -->
+        <ellipse cx="305" cy="90" rx="11" ry="11" fill="#9B7050"/>
+        <line x1="295" y1="80" x2="290" y2="65" stroke="#7A5A40" stroke-width="2.5"/>
+        <line x1="315" y1="80" x2="320" y2="65" stroke="#7A5A40" stroke-width="2.5"/>
+        <!-- 클로파 마리아 -->
+        <ellipse cx="338" cy="86" rx="10" ry="10" fill="#9B7050"/>
+        <line x1="328" y1="76" x2="318" y2="61" stroke="#7A5A40" stroke-width="2"/>
+        <line x1="348" y1="76" x2="358" y2="61" stroke="#7A5A40" stroke-width="2"/>
+        <text x="200" y="272" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#C8943A" font-style="italic">Deposizione di Cristo · Caravaggio, 1604</text>
+      </svg>
+    </div>
+    <div class="art-credit">일러스트 재현 · 원작: Pinacoteca Vaticana</div>
+    <div class="lb"><span class="bl">👀 어떻게 생겼나요</span>십자가에서 내려진 예수님 시신을 무덤으로 옮기는 순간. 빛이 예수님 몸에만 집중되어 극적으로 어둡고 밝아요.</div>
+    <div class="sb"><span class="bl">📖 등장인물 & 숨은 이야기</span>몸을 받치는 <strong>니고데모</strong>, 팔을 붙드는 <strong>사도 요한</strong>, 슬퍼하는 <strong>막달라 마리아</strong>, 두 팔 들어 절규하는 <strong>클로파 마리아</strong>, 뒤편의 <strong>성모 마리아</strong>.<br><br>🔑 카라바조의 본명이 <strong>미켈란젤로</strong> 메리시예요. 미켈란젤로 부오나로티를 능가하고 싶었던 카라바조는 이 작품에서 미켈란젤로의 피에타 구도를 참고했어요. 1797년 나폴레옹이 루브르를 위해 빼앗아 갔다가 1816년 바티칸으로 돌아온 작품이에요. 루벤스, 세잔, 프라고나르 같은 거장들이 이 그림을 모사했어요. 복원 중 그림 뒷면에서 카라바조가 쓴 수수께끼 같은 문장이 발견됐는데, 혈흔처럼 긴 서명과 함께 쓰여 있어요.</div>
+    <div class="pb"><span class="bl">🔍 찾아봐요</span>가장 슬픈 표정의 사람이 누구인지 가족끼리 골라봐요! 그리고 예수님 발 쪽 왼편 하단에 작은 식물이 보이시나요? — 카라바조가 악령을 쫓는 약초(mullein)를 몰래 그려 넣었어요.</div>
+  </div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+  <div class="ch"><div class="cem">⬇️</div><div class="ctw"><div class="ct">성 베드로의 십자가형</div><div class="cs">거꾸로 처형된 이유</div></div><div class="ctog">+</div></div>
+  <div class="cb">
+    <div class="sb"><span class="bl">📖 왜 거꾸로?</span>"예수님과 같은 방식으로 죽을 수 없다"고 베드로가 스스로 요청했어요. 늙은 베드로의 무거운 몸, 머리 부분이 붉게 표현된 것이 포인트예요.</div>
+  </div>
+</div>
+
+<!-- ══ B. 솔방울 정원 ══ -->
+<div class="sz"><div class="zl">B</div><div class="zi"><h2>솔방울 정원 (피냐 정원)</h2><p>야외 인증샷 포인트</p></div></div>
+
+<div class="card" onclick="toggle(this)">
+  <div class="ch"><div class="cem">🌐</div><div class="ctw"><div class="ct">천체 안의 천체</div><div class="cs">아르날도 포모드로 · 현대 조각</div></div><div class="ctog">+</div></div>
+  <div class="cb">
+    <div class="art-img">
+      <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="sp1" cx="38%" cy="32%" r="62%"><stop offset="0%" stop-color="#F0D080"/><stop offset="52%" stop-color="#B8840A"/><stop offset="100%" stop-color="#6B4A08"/></radialGradient>
+          <radialGradient id="sp2" cx="35%" cy="30%" r="55%"><stop offset="0%" stop-color="#FFE090"/><stop offset="60%" stop-color="#D4920A"/><stop offset="100%" stop-color="#8B5E05"/></radialGradient>
+        </defs>
+        <rect width="400" height="280" fill="#0D0A05"/>
+        <circle cx="200" cy="132" r="105" fill="none" stroke="#B8840A" stroke-width="2.5" stroke-dasharray="14,7,4,7"/>
+        <path d="M200,27 L215,50 L194,45Z" fill="#B8840A" opacity=".8"/>
+        <path d="M287,70 L298,90 L277,86Z" fill="#B8840A" opacity=".7"/>
+        <path d="M306,150 L320,165 L302,162Z" fill="#B8840A" opacity=".8"/>
+        <path d="M98,80 L86,100 L104,96Z" fill="#B8840A" opacity=".7"/>
+        <circle cx="200" cy="132" r="72" fill="url(#sp1)"/>
+        <ellipse cx="200" cy="132" rx="72" ry="24" fill="none" stroke="#FFE090" stroke-width="1.2" opacity=".38"/>
+        <ellipse cx="200" cy="132" rx="24" ry="72" fill="none" stroke="#FFE090" stroke-width="1.2" opacity=".38"/>
+        <line x1="200" y1="60" x2="200" y2="204" stroke="#FFE090" stroke-width="1" opacity=".28"/>
+        <line x1="128" y1="132" x2="272" y2="132" stroke="#FFE090" stroke-width="1" opacity=".28"/>
+        <circle cx="200" cy="132" r="36" fill="url(#sp2)"/>
+        <ellipse cx="200" cy="245" rx="52" ry="7" fill="#B8840A" opacity=".28"/>
+        <text x="200" y="270" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#D4AF5A" font-style="italic">Sfera con Sfera · Arnaldo Pomodoro, 1990</text>
+      </svg>
+    </div>
+    <div class="art-credit">일러스트 재현 · 원작: Cortile della Pigna, Vatican</div>
+    <div class="sb"><span class="bl">📖 의미</span>황금빛 구 안에 또 다른 구. 겉은 깨져 있고 안은 정교하게 빛나요. <strong>"안과 밖, 반대 성향의 조화"</strong>를 표현해요.</div>
+    <div class="pb"><span class="bl">🔍 재밌는 사실</span>같은 디자인이 뉴욕 UN 본부와 더블린에도 있어요!</div>
+  </div>
+</div>
+
+<!-- ══ C. 팔각의 정원 ══ -->
+<div class="sz"><div class="zl">C</div><div class="zi"><h2>팔각의 정원</h2><p>고대 그리스·로마 조각 걸작</p></div></div>
+
+<div class="card" onclick="toggle(this)">
+  <div class="ch"><div class="cem">🐍</div><div class="ctw"><div class="ct">라오콘 군상 <span class="star">⭐ 필수</span></div><div class="cs">기원전 1세기 · 역대 최고 걸작</div></div><div class="ctog">+</div></div>
+  <div class="cb">
+    <div class="art-img">
+      <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="lmb" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8DCC8"/><stop offset="100%" stop-color="#C4B49A"/></linearGradient></defs>
+        <rect width="400" height="280" fill="#2C1810"/>
+        <rect x="55" y="12" width="290" height="252" rx="3" fill="url(#lmb)" opacity=".13"/>
+        <!-- 뱀 1,2 -->
+        <path d="M80,258 C80,175 140,196 160,132 C170,102 150,84 170,54" fill="none" stroke="#8B7355" stroke-width="12" stroke-linecap="round"/>
+        <path d="M320,258 C320,182 268,202 248,136 C238,107 256,84 238,54" fill="none" stroke="#8B7355" stroke-width="12" stroke-linecap="round"/>
+        <!-- 라오콘 -->
+        <ellipse cx="200" cy="70" rx="22" ry="22" fill="#D4C4A8"/>
+        <rect x="182" y="90" width="36" height="68" rx="10" fill="#C8B898"/>
+        <line x1="200" y1="100" x2="242" y2="64" stroke="#C8B898" stroke-width="10" stroke-linecap="round"/>
+        <line x1="200" y1="106" x2="160" y2="82" stroke="#C8B898" stroke-width="10" stroke-linecap="round"/>
+        <line x1="190" y1="158" x2="178" y2="212" stroke="#C8B898" stroke-width="9" stroke-linecap="round"/>
+        <line x1="210" y1="158" x2="222" y2="212" stroke="#C8B898" stroke-width="9" stroke-linecap="round"/>
+        <!-- 아들들 -->
+        <ellipse cx="130" cy="96" rx="14" ry="14" fill="#C8B898"/>
+        <rect x="121" y="110" width="18" height="43" rx="7" fill="#B8A888"/>
+        <line x1="121" y1="120" x2="104" y2="106" stroke="#B8A888" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="270" cy="96" rx="14" ry="14" fill="#C8B898"/>
+        <rect x="261" y="110" width="18" height="43" rx="7" fill="#B8A888"/>
+        <line x1="279" y1="120" x2="293" y2="106" stroke="#B8A888" stroke-width="7" stroke-linecap="round"/>
+        <!-- 뱀 머리 -->
+        <ellipse cx="170" cy="52" rx="10" ry="8" fill="#6B5535"/>
+        <ellipse cx="240" cy="52" rx="10" ry="8" fill="#6B5535"/>
+        <rect x="100" y="220" width="200" height="13" rx="3" fill="#9A8870"/>
+        <text x="200" y="270" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#D4AF5A" font-style="italic">Laocoonte e i suoi figli · I sec. a.C.</text>
+      </svg>
+    </div>
+    <div class="art-credit">일러스트 재현 · 원작: Museo Pio-Clementino, Vatican</div>
+    <div class="lb"><span class="bl">👀 어떻게 생겼나요</span>아버지(라오콘)와 두 아들이 거대한 두 마리 뱀에 감겨 사투를 벌이는 극적인 순간. 뱀에 물리는 디테일까지 사실적.</div>
+    <div class="sb"><span class="bl">📖 스토리</span>신의 뜻을 거스른 트로이 제사장이 아들들과 함께 벌을 받는 장면. <strong>"신의 뜻을 어기면 이렇게 된다"</strong>는 메시지예요.</div>
+    <div class="pb"><span class="bl">🔍 팔이 바뀐 역사</span>1506년 로마 포도밭에서 오른팔 없이 발견 → 미켈란젤로가 감정 후 "팔을 뒤로 올려야 한다"고 주장 → 르네상스 조각가가 그대로 복원 → 1905년 콜로세움 근처에서 <strong>진짜 오른팔 발견!</strong> → 1957년 원래 팔임이 확인 → 1960년 현재 모습으로 교체. 무려 450년 만에 진짜 팔을 되찾은 거예요!</div>
+  </div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+  <div class="ch"><div class="cem">🏹</div><div class="ctw"><div class="ct">아폴로 벨베데레</div><div class="cs">이상적인 남성미의 기준</div></div><div class="ctog">+</div></div>
+  <div class="cb">
+    <div class="art-img">
+      <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="280" fill="#1E1208"/>
+        <rect x="158" y="228" width="84" height="18" rx="2" fill="#C4B49A"/>
+        <ellipse cx="200" cy="46" rx="20" ry="22" fill="#E0D0B8"/>
+        <path d="M180,36 C175,22 185,17 200,25 C215,17 225,22 220,36" fill="#C8A870"/>
+        <line x1="200" y1="68" x2="200" y2="93" stroke="#D4C4A8" stroke-width="8"/>
+        <line x1="175" y1="97" x2="225" y2="92" stroke="#D4C4A8" stroke-width="6"/>
+        <path d="M185,94 C182,132 183,166 186,192" fill="none" stroke="#D4C4A8" stroke-width="14" stroke-linecap="round"/>
+        <path d="M215,94 C218,132 217,166 214,192" fill="none" stroke="#D4C4A8" stroke-width="14" stroke-linecap="round"/>
+        <line x1="175" y1="100" x2="148" y2="122" stroke="#D4C4A8" stroke-width="9" stroke-linecap="round"/>
+        <line x1="225" y1="96" x2="260" y2="86" stroke="#D4C4A8" stroke-width="9" stroke-linecap="round"/>
+        <path d="M215,108 C230,123 234,148 228,172" fill="none" stroke="#B8A888" stroke-width="5" stroke-linecap="round"/>
+        <line x1="192" y1="192" x2="185" y2="230" stroke="#D4C4A8" stroke-width="10" stroke-linecap="round"/>
+        <line x1="208" y1="192" x2="215" y2="230" stroke="#D4C4A8" stroke-width="10" stroke-linecap="round"/>
+        <line x1="178" y1="230" x2="196" y2="230" stroke="#8B7355" stroke-width="4"/>
+        <line x1="208" y1="230" x2="226" y2="230" stroke="#8B7355" stroke-width="4"/>
+        <text x="200" y="270" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#D4AF5A" font-style="italic">Apollo Belvedere · 330–325 a.C.</text>
+      </svg>
+    </div>
+    <div class="art-credit">일러스트 재현 · 원작: Cortile Ottagono, Vatican</div>
+    <div class="lb"><span class="bl">👀 어떻게 생겼나요</span>머릿결과 옷 주름이 섬세해요. 원래 오른손에 활이 있었는데 떨어져 나가서 지금은 빈손이에요.</div>
+  </div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+  <div class="ch"><div class="cem">💪</div><div class="ctw"><div class="ct">벨베데레 토르소</div><div class="cs">미켈란젤로가 사랑한 불완전한 걸작</div></div><div class="ctog">+</div></div>
+  <div class="cb">
+    <div class="art-img">
+      <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="280" fill="#1A1005"/>
+        <rect x="138" y="232" width="124" height="18" rx="2" fill="#8B7355"/>
+        <path d="M153,92 C146,122 143,152 148,176 C153,196 168,206 200,208 C232,206 247,196 252,176 C257,152 254,122 247,92 C237,72 222,64 200,64 C178,64 163,72 153,92Z" fill="#C8B898"/>
+        <path d="M173,82 C168,107 166,137 170,161" fill="none" stroke="#A09878" stroke-width="2.8" opacity=".55"/>
+        <path d="M200,66 C198,93 197,126 198,156" fill="none" stroke="#A09878" stroke-width="2.2" opacity=".45"/>
+        <path d="M227,82 C232,107 234,137 230,161" fill="none" stroke="#A09878" stroke-width="2.8" opacity=".55"/>
+        <ellipse cx="196" cy="146" rx="22" ry="15" fill="none" stroke="#B0A080" stroke-width="1.8" opacity=".48"/>
+        <path d="M153,106 C136,98 128,90 126,85" fill="none" stroke="#9A8868" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+        <path d="M247,106 C264,98 272,90 274,85" fill="none" stroke="#9A8868" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+        <ellipse cx="200" cy="64" rx="18" ry="7" fill="#B0A080" opacity=".45"/>
+        <path d="M160,208 C153,222 146,230 140,235" fill="none" stroke="#9A8868" stroke-width="6.5" stroke-linecap="round" opacity=".48"/>
+        <path d="M240,208 C247,222 254,230 260,235" fill="none" stroke="#9A8868" stroke-width="6.5" stroke-linecap="round" opacity=".48"/>
+        <text x="200" y="270" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#D4AF5A" font-style="italic">Torso del Belvedere · I sec. a.C.</text>
+      </svg>
+    </div>
+    <div class="art-credit">일러스트 재현 · 원작: Museo Pio-Clementino, Vatican</div>
+    <div class="lb"><span class="bl">👀 어떻게 생겼나요</span>팔·다리·머리가 없는 몸통만의 조각. 그런데도 복부 근육의 긴장감, 비틀린 허리에서 거대한 힘이 느껴져요.</div>
+    <div class="sb"><span class="bl">📖 미켈란젤로의 생각</span>"이걸 복원하지 마라. 불완전한 상태 그 자체가 완벽하다." — 시스티나 천장화의 영감이 된 작품이에요.</div>
+  </div>
+</div>
+
+<!-- ══ 중간 ══ -->
+<div class="sz"><div class="zl">◎</div><div class="zi"><h2>중간 감상 포인트</h2><p>지나치지 말고 꼭 보세요</p></div></div>
+
+<div class="card" onclick="toggle(this)">
+  <div class="ch"><div class="cem">🗺</div><div class="ctw"><div class="ct">지도의 방</div><div class="cs">120m 회랑 · 천장 프레스코화</div></div><div class="ctog">+</div></div>
+  <div class="cb">
+    <div class="art-img">
+      <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7B6345"/><stop offset="100%" stop-color="#4A3018"/></linearGradient>
+          <linearGradient id="mc" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3A2810"/><stop offset="100%" stop-color="#5A4020"/></linearGradient>
+        </defs>
+        <rect width="400" height="280" fill="#100805"/>
+        <path d="M0,280 L200,215 L400,280Z" fill="url(#mf)" opacity=".8"/>
+        <line x1="200" y1="55" x2="0" y2="280" stroke="#5A4020" stroke-width="1" opacity=".38"/>
+        <line x1="200" y1="55" x2="400" y2="280" stroke="#5A4020" stroke-width="1" opacity=".38"/>
+        <path d="M0,0 L200,55 L400,0Z" fill="url(#mc)"/>
+        <g fill="none" stroke="#D4AF5A" stroke-width=".9" opacity=".52">
+          <rect x="4" y="4" width="78" height="48" rx="2"/><rect x="87" y="4" width="78" height="48" rx="2"/>
+          <rect x="170" y="4" width="60" height="48" rx="2"/><rect x="235" y="4" width="78" height="48" rx="2"/>
+          <rect x="318" y="4" width="78" height="48" rx="2"/>
+        </g>
+        <ellipse cx="45" cy="28" rx="24" ry="17" fill="#C8943A" opacity=".22"/>
+        <ellipse cx="200" cy="28" rx="18" ry="14" fill="#D4AF5A" opacity=".28"/>
+        <ellipse cx="355" cy="28" rx="24" ry="17" fill="#C8943A" opacity=".22"/>
+        <rect x="0" y="55" width="130" height="225" fill="#221408" opacity=".72"/>
+        <rect x="270" y="55" width="130" height="225" fill="#221408" opacity=".72"/>
+        <g fill="#3A2808" stroke="#8B7040" stroke-width=".9">
+          <rect x="4" y="63" width="122" height="62" rx="1"/><rect x="4" y="132" width="122" height="62" rx="1"/><rect x="4" y="202" width="122" height="62" rx="1"/>
+          <rect x="274" y="63" width="122" height="62" rx="1"/><rect x="274" y="132" width="122" height="62" rx="1"/><rect x="274" y="202" width="122" height="62" rx="1"/>
+        </g>
+        <path d="M22,94 C42,86 62,100 82,91 C97,84 110,96 122,100" fill="none" stroke="#5A8030" stroke-width="1.8"/>
+        <path d="M22,162 C42,154 62,168 80,159 C96,152 110,164 122,168" fill="none" stroke="#5A8030" stroke-width="1.8"/>
+        <path d="M278,94 C298,86 318,100 338,91 C353,84 366,96 392,100" fill="none" stroke="#5A8030" stroke-width="1.8"/>
+        <circle cx="200" cy="55" r="13" fill="#D4AF5A" opacity=".38"/>
+        <circle cx="200" cy="55" r="5" fill="#FFE090" opacity=".7"/>
+        <text x="200" y="272" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#D4AF5A" font-style="italic">Galleria delle Carte Geografiche · 1580–1585</text>
+      </svg>
+    </div>
+    <div class="art-credit">일러스트 재현 · 원작: Musei Vaticani</div>
+    <div class="pb"><span class="bl">🔍 꿀팁</span><strong>끝까지 걸어가고 뒤돌아보세요!</strong> 원근감이 극적으로 달라져요.</div>
+  </div>
+</div>
+
+<!-- ══ D. 서명의 방 ══ -->
+<div class="sz"><div class="zl">D</div><div class="zi"><h2>서명의 방 (라파엘로 방)</h2><p>교황 집무실 · 라파엘로 4대 걸작</p></div></div>
+
+<div class="tipbox" style="background:var(--blue);margin:0 0 14px">
+  <div class="ic">🎨</div>
+  <div><h3>여기서 잠깐!</h3><p>교황 율리우스 2세의 서재이자 집무실. 라파엘로의 최고 걸작들이 이 방 벽과 천장을 가득 채우고 있어요.</p></div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+  <div class="ch"><div class="cem">🏛️</div><div class="ctw"><div class="ct">아테네 학당 <span class="star">⭐ 필수</span></div><div class="cs">라파엘로 · 1511 · 역사상 가장 유명한 그림</div></div><div class="ctog">+</div></div>
+  <div class="cb">
+    <div class="art-img">
+      <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="280" fill="#1A1005"/>
+        <path d="M20,270 L20,126 Q200,6 380,126 L380,270" fill="none" stroke="#B8903A" stroke-width="3"/>
+        <rect x="20" y="126" width="360" height="144" fill="#1A1005"/>
+        <path d="M66,270 L66,150 Q200,56 334,150 L334,270" fill="none" stroke="#A07830" stroke-width="2.5"/>
+        <path d="M106,270 L106,170 Q200,96 294,170 L294,270" fill="none" stroke="#907028" stroke-width="2"/>
+        <rect x="48" y="244" width="304" height="8" rx="1" fill="#6B5025"/>
+        <rect x="68" y="254" width="264" height="8" rx="1" fill="#5A4020"/>
+        <rect x="88" y="264" width="224" height="8" rx="1" fill="#4A3018"/>
+        <!-- 플라톤 (손가락 위) -->
+        <ellipse cx="183" cy="170" rx="11" ry="11" fill="#C8A870"/>
+        <line x1="183" y1="181" x2="183" y2="208" stroke="#B09060" stroke-width="3"/>
+        <line x1="183" y1="183" x2="184" y2="166" stroke="#B09060" stroke-width="2.5"/>
+        <!-- 아리스토텔레스 (손 수평) -->
+        <ellipse cx="217" cy="170" rx="11" ry="11" fill="#C8A870"/>
+        <line x1="217" y1="181" x2="217" y2="208" stroke="#B09060" stroke-width="3"/>
+        <line x1="200" y1="190" x2="236" y2="190" stroke="#B09060" stroke-width="2.5"/>
+        <!-- 주변 인물들 -->
+        <g fill="#A08060" opacity=".75">
+          <ellipse cx="127" cy="196" rx="8" ry="8"/><line x1="127" y1="204" x2="127" y2="226" stroke="#907050" stroke-width="2"/>
+          <ellipse cx="151" cy="185" rx="8" ry="8"/><line x1="151" y1="193" x2="151" y2="215" stroke="#907050" stroke-width="2"/>
+          <ellipse cx="252" cy="185" rx="8" ry="8"/><line x1="252" y1="193" x2="252" y2="215" stroke="#907050" stroke-width="2"/>
+          <ellipse cx="276" cy="196" rx="8" ry="8"/><line x1="276" y1="204" x2="276" y2="226" stroke="#907050" stroke-width="2"/>
+          <ellipse cx="200" cy="234" rx="8" ry="8"/><!-- 디오게네스 -->
+          <ellipse cx="100" cy="214" rx="7" ry="7"/>
+          <ellipse cx="306" cy="214" rx="7" ry="7"/>
+        </g>
+        <text x="200" y="272" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#D4AF5A" font-style="italic">Scuola di Atene · Raffaello, 1509–1511</text>
+      </svg>
+    </div>
+    <div class="art-credit">일러스트 재현 · 원작: Stanza della Segnatura, Vatican</div>
+    <div class="sb"><span class="bl">📖 숨어있는 실제 인물들</span>
+      • 중앙 <strong>플라톤</strong> → 손가락 하늘 (얼굴=<strong>레오나르도 다빈치!</strong>)<br>
+      • 옆 <strong>아리스토텔레스</strong> → 손 수평 (현실세계 강조)<br>
+      • 카키색 옷 → <strong>소크라테스</strong> (들창코 외모 그대로)<br>
+      • 계단에 홀로 턱 괸 이 → <strong>헤라클레이토스 = 미켈란젤로 얼굴!</strong><br>
+      • 구부려 콤파스 쓰는 이 → <strong>유클리드 = 건축가 브라만테 얼굴</strong><br>
+      • 검은 모자, 관람자를 바라보는 이 → <strong>라파엘로 자신</strong><br><br>
+      🔑 헤라클레이토스(미켈란젤로)는 원래 스케치에 없던 인물이에요! 브라만테가 규칙을 어기고 라파엘로에게 시스티나 천장화를 몰래 보여줬고, 감동받은 라파엘로가 완성 후 <strong>붉은 분필로 추가로 그려 넣었어요</strong>. 1527년 로마 약탈 때 병사들이 칼로 낙서한 흔적이 지금도 그림에 남아 있어요.
+    </div>
+    <div class="pb"><span class="bl">🔍 미션</span>플라톤(손↑)·아리스토텔레스(손→)를 손 모양으로 구분해봐요! 그리고 맨 앞 계단에 홀로 앉아 턱 괴고 있는 미켈란젤로 얼굴을 찾아보세요. 원래는 없던 인물이에요!</div>
+  </div>
+</div>
+
+<!-- ══ E. 시스티나 ══ -->
+<div class="sz"><div class="zl">E</div><div class="zi"><h2>시스티나 성당 🎉</h2><p>미켈란젤로 · 인류 역사 최대의 걸작</p></div></div>
+
+<div class="tipbox" style="background:var(--mid);margin:0 0 14px">
+  <div class="ic">⛪</div>
+  <div><h3>알고 들어가면 더 재밌어요</h3><p>교황 선출 <strong>콘클라베</strong>가 열리는 성당. 흰 연기=선출, 검은 연기=미선출. <strong>사진 촬영 & 대화 절대 금지!</strong></p></div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+  <div class="ch"><div class="cem">👆</div><div class="ctw"><div class="ct">아담의 창조 <span class="star">⭐ 필수</span></div><div class="cs">미켈란젤로 · 1512 · 시스티나 천장화 4번째 장면</div></div><div class="ctog">+</div></div>
+  <div class="cb">
+    <div class="art-img">
+      <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ask" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2B4A8A"/><stop offset="40%" stop-color="#4A6BAA"/><stop offset="100%" stop-color="#C8943A"/></linearGradient>
+          <linearGradient id="agr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8B7355"/><stop offset="100%" stop-color="#5A4030"/></linearGradient>
+          <radialGradient id="agl" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFE090" stop-opacity=".85"/><stop offset="100%" stop-color="#FFE090" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="280" fill="url(#ask)"/>
+        <ellipse cx="110" cy="238" rx="118" ry="28" fill="url(#agr)" opacity=".6"/>
+        <!-- 하느님 구름 -->
+        <ellipse cx="290" cy="138" rx="80" ry="52" fill="#4A6BAA" opacity=".5"/>
+        <ellipse cx="300" cy="123" rx="65" ry="46" fill="#5A7BB0" opacity=".38"/>
+        <!-- 하느님 -->
+        <ellipse cx="310" cy="108" rx="18" ry="18" fill="#E8D8C0"/>
+        <path d="M238,94 Q290,74 362,104 Q372,148 332,164 Q290,180 238,160Z" fill="#C8943A" opacity=".72"/>
+        <!-- 하느님 팔/손가락 -->
+        <line x1="292" y1="114" x2="234" y2="142" stroke="#E8D8C0" stroke-width="10" stroke-linecap="round"/>
+        <line x1="234" y1="142" x2="217" y2="147" stroke="#E8D8C0" stroke-width="5" stroke-linecap="round"/>
+        <!-- 천사들 -->
+        <ellipse cx="264" cy="134" rx="10" ry="10" fill="#D4C4A8" opacity=".75"/>
+        <ellipse cx="284" cy="148" rx="9" ry="9" fill="#D4C4A8" opacity=".65"/>
+        <ellipse cx="340" cy="128" rx="9" ry="9" fill="#D4C4A8" opacity=".65"/>
+        <!-- 아담 -->
+        <ellipse cx="90" cy="186" rx="18" ry="18" fill="#D4A870"/>
+        <path d="M62,222 C78,217 108,207 138,212 C158,217 163,227 153,232" fill="none" stroke="#C89860" stroke-width="14" stroke-linecap="round"/>
+        <!-- 아담 팔 (힘없이) -->
+        <line x1="108" y1="192" x2="168" y2="166" stroke="#D4A870" stroke-width="10" stroke-linecap="round"/>
+        <line x1="168" y1="166" x2="186" y2="160" stroke="#D4A870" stroke-width="4.5" stroke-linecap="round"/>
+        <!-- ★ 손가락 사이 GAP + 빛 -->
+        <ellipse cx="200" cy="153" rx="9" ry="9" fill="url(#agl)"/>
+        <ellipse cx="200" cy="153" rx="4" ry="4" fill="#FFE090" opacity=".95"/>
+        <!-- 아담 다리 -->
+        <line x1="110" y1="226" x2="96" y2="253" stroke="#C89860" stroke-width="9" stroke-linecap="round"/>
+        <line x1="130" y1="224" x2="148" y2="248" stroke="#C89860" stroke-width="9" stroke-linecap="round"/>
+        <text x="200" y="272" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#FFE090" font-style="italic">Creazione di Adamo · Michelangelo, 1511–1512</text>
+      </svg>
+    </div>
+    <div class="art-credit">일러스트 재현 · 원작: Cappella Sistina, Vatican</div>
+    <div class="lb"><span class="bl">💡 핵심 포인트</span>하느님이 손가락을 뻗고, 아담이 힘없이 손가락을 올려 맞닿는 순간. 영화 ET에서 손가락을 맞추는 장면이 여기서 영감 받았어요!</div>
+    <div class="sb"><span class="bl">🧠 숨겨진 뇌?</span>1990년 미국 의사 프랭크 메쉬버거가 충격적인 논문을 발표했어요. <strong>하느님을 감싼 붉은 망토의 윤곽이 인간 뇌의 단면과 정확히 일치한다</strong>는 거예요! 미켈란젤로가 시체 해부를 통해 해부학을 공부한 예술가였던 만큼, 뇌를 통해 하느님이 지성을 선물한다는 의미를 몰래 숨겼다는 해석이에요. 이 이론은 지금도 신경외과 학술지에서 진지하게 다루어지고 있어요.</div>
+    <div class="pb"><span class="bl">🔍 찾아봐요</span>두 손가락 사이의 작은 틈을 찾아봐요! 닿을 듯 닿지 않는 그 공간에 생명과 신성의 경계가 담겨 있어요. 하느님 옆에 기대어 있는 여인이 아직 창조되지 않은 이브라는 설도 있어요.</div>
+  </div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+  <div class="ch"><div class="cem">🌌</div><div class="ctw"><div class="ct">시스티나 천장화 9장면 <span class="star">⭐ 필수</span></div><div class="cs">미켈란젤로 · 1508–1512 · 4년간 혼자 완성</div></div><div class="ctog">+</div></div>
+  <div class="cb">
+    <div class="art-img">
+      <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="sib" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2A4080"/><stop offset="50%" stop-color="#3A5090"/><stop offset="100%" stop-color="#1A2A60"/></linearGradient></defs>
+        <rect width="400" height="280" fill="#0D0A05"/>
+        <rect x="14" y="10" width="372" height="256" rx="4" fill="url(#sib)" opacity=".78"/>
+        <rect x="14" y="10" width="372" height="256" rx="4" fill="none" stroke="#D4AF5A" stroke-width="2"/>
+        <rect x="128" y="18" width="144" height="242" fill="none" stroke="#D4AF5A" stroke-width="1.5"/>
+        <g fill="none" stroke="#C8943A" stroke-width="1" opacity=".78">
+          <rect x="133" y="23" width="134" height="52"/><rect x="133" y="80" width="134" height="52"/>
+          <rect x="133" y="137" width="134" height="52"/><rect x="133" y="194" width="134" height="52"/>
+        </g>
+        <!-- 패널 내용 암시 -->
+        <ellipse cx="200" cy="49" rx="40" ry="20" fill="#FFE090" opacity=".2"/>
+        <circle cx="172" cy="106" r="13" fill="#FFD700" opacity=".3"/>
+        <circle cx="226" cy="106" r="10" fill="#E0E8FF" opacity=".26"/>
+        <!-- 아담의 창조 (4번) - 두 손 -->
+        <line x1="152" y1="163" x2="188" y2="168" stroke="#D4A870" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="144" cy="163" r="7" fill="#D4A870" opacity=".78"/>
+        <line x1="248" y1="163" x2="212" y2="168" stroke="#E8D8C0" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="256" cy="159" r="7" fill="#E8D8C0" opacity=".78"/>
+        <ellipse cx="200" cy="167" rx="5" ry="3" fill="#FFE090" opacity=".9"/>
+        <g fill="#3A5090" opacity=".46">
+          <rect x="18" y="18" width="106" height="58" rx="2"/><rect x="276" y="18" width="106" height="58" rx="2"/>
+          <rect x="18" y="83" width="106" height="58" rx="2"/><rect x="276" y="83" width="106" height="58" rx="2"/>
+          <rect x="18" y="150" width="106" height="58" rx="2"/><rect x="276" y="150" width="106" height="58" rx="2"/>
+          <rect x="18" y="216" width="106" height="50" rx="2"/><rect x="276" y="216" width="106" height="50" rx="2"/>
+        </g>
+        <g fill="#D4C4A0" opacity=".36">
+          <ellipse cx="70" cy="38" rx="10" ry="10"/><ellipse cx="330" cy="38" rx="10" ry="10"/>
+          <ellipse cx="70" cy="112" rx="10" ry="10"/><ellipse cx="330" cy="112" rx="10" ry="10"/>
+          <ellipse cx="70" cy="179" rx="10" ry="10"/><ellipse cx="330" cy="179" rx="10" ry="10"/>
+          <ellipse cx="70" cy="241" rx="10" ry="10"/><ellipse cx="330" cy="241" rx="10" ry="10"/>
+        </g>
+        <text x="200" y="275" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#D4AF5A" font-style="italic">Volta della Cappella Sistina · Michelangelo</text>
+      </svg>
+    </div>
+    <div class="art-credit">일러스트 재현 · 원작: Cappella Sistina, Vatican</div>
+    <div class="sb" style="margin-top:12px"><span class="bl">🎨 어떻게 그렸을까?</span>미켈란젤로는 <strong>4년간 혼자</strong> 이 천장을 그렸어요 (1508–1512). 누워서가 아니라 <strong>목을 뒤로 젖힌 채 서서</strong> 그려 목과 눈에 심각한 이상이 생겼어요. 교황에게 쫓기며 그린 탓에 완성 후 "이제 눈 가까이의 글자를 읽지 못한다"고 고백했어요. 그림 동쪽(입구 쪽)에서 서쪽(제단 쪽)으로 완성했는데, 처음에는 인물이 작다가 뒤로 갈수록 점점 크고 대담해져요 — 4년 동안 실력이 급성장한 흔적이에요!</div>
+    <div class="sc">
+      <h4>🔢 천장화 9개 장면 — 순서대로 찾아봐요</h4>
+      <div class="sg">
+        <div class="si"><span class="n">1️⃣</span>빛과 어둠을 나눔</div>
+        <div class="si"><span class="n">2️⃣</span>해·달·초목 창조</div>
+        <div class="si"><span class="n">3️⃣</span>하늘과 땅을 나눔</div>
+        <div class="si hl"><span class="n">4️⃣</span><strong>아담의 창조</strong><br><small>⭐ ET 손가락 장면!</small></div>
+        <div class="si"><span class="n">5️⃣</span>이브 창조</div>
+        <div class="si"><span class="n">6️⃣</span>에덴동산 추방</div>
+        <div class="si"><span class="n">7️⃣</span>번제</div>
+        <div class="si hl"><span class="n">8️⃣</span>노아의 방주<br><small>🐦 비둘기 찾기!</small></div>
+        <div class="si"><span class="n">9️⃣</span>노아의 만취</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card" onclick="toggle(this)">
+  <div class="ch"><div class="cem">⚖️</div><div class="ctw"><div class="ct">최후의 심판 <span class="star">⭐ 필수</span></div><div class="cs">미켈란젤로 61세 · 혼자 5년 · 제단 벽 전체</div></div><div class="ctog">+</div></div>
+  <div class="cb">
+    <div class="art-img">
+      <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="jg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1A2B5A"/><stop offset="45%" stop-color="#2B3C6A"/><stop offset="75%" stop-color="#3A2010"/><stop offset="100%" stop-color="#080404"/></linearGradient></defs>
+        <rect width="400" height="280" fill="url(#jg)"/>
+        <circle cx="200" cy="78" r="42" fill="#4A6BAA" opacity=".28"/>
+        <circle cx="200" cy="78" r="28" fill="#FFE090" opacity=".14"/>
+        <!-- 예수 -->
+        <ellipse cx="200" cy="58" rx="14" ry="14" fill="#E8D0A0"/>
+        <line x1="200" y1="72" x2="200" y2="98" stroke="#D4C090" stroke-width="5"/>
+        <line x1="175" y1="82" x2="225" y2="76" stroke="#D4C090" stroke-width="4"/>
+        <line x1="200" y1="98" x2="188" y2="120" stroke="#D4C090" stroke-width="4"/>
+        <line x1="200" y1="98" x2="212" y2="120" stroke="#D4C090" stroke-width="4"/>
+        <!-- 성모 마리아 -->
+        <ellipse cx="168" cy="66" rx="10" ry="10" fill="#C8A880"/>
+        <!-- 천국 성인들 -->
+        <g fill="#C8B898" opacity=".68">
+          <ellipse cx="108" cy="54" rx="8" ry="8"/><ellipse cx="133" cy="42" rx="8" ry="8"/>
+          <ellipse cx="256" cy="54" rx="8" ry="8"/><ellipse cx="278" cy="42" rx="8" ry="8"/>
+          <ellipse cx="308" cy="56" rx="7" ry="7"/><ellipse cx="73" cy="70" rx="7" ry="7"/>
+        </g>
+        <!-- 천국으로 올라가는 사람들 -->
+        <g fill="#A09070" opacity=".72">
+          <ellipse cx="68" cy="153" rx="7" ry="7"/><ellipse cx="83" cy="138" rx="7" ry="7"/><ellipse cx="98" cy="123" rx="7" ry="7"/>
+        </g>
+        <!-- 지옥으로 떨어지는 사람들 -->
+        <g fill="#8B4A30" opacity=".72">
+          <ellipse cx="318" cy="153" rx="7" ry="7"/><ellipse cx="332" cy="168" rx="7" ry="7"/><ellipse cx="342" cy="186" rx="7" ry="7"/>
+        </g>
+        <!-- 미노스 (비아조 얼굴) -->
+        <ellipse cx="345" cy="230" rx="12" ry="12" fill="#6B3A20"/>
+        <path d="M333,230 C320,244 330,258 345,254 C360,250 355,240 345,238" fill="none" stroke="#4A2810" stroke-width="5"/>
+        <!-- 카론의 배 -->
+        <rect x="48" y="230" width="88" height="14" rx="5" fill="#3A2510"/>
+        <ellipse cx="68" cy="226" rx="9" ry="9" fill="#6B3A20"/>
+        <line x1="68" y1="235" x2="112" y2="221" stroke="#5A3020" stroke-width="3"/>
+        <!-- 지옥불 -->
+        <path d="M148,268 Q158,250 168,265 Q178,245 188,265 Q198,248 208,265 Q218,250 228,268" fill="none" stroke="#C85A10" stroke-width="2.5" opacity=".45"/>
+        <!-- 중간 인물들 -->
+        <g fill="#9A8060" opacity=".6">
+          <ellipse cx="148" cy="168" rx="7" ry="7"/><ellipse cx="168" cy="180" rx="7" ry="7"/>
+          <ellipse cx="200" cy="172" rx="7" ry="7"/><ellipse cx="232" cy="178" rx="7" ry="7"/>
+          <ellipse cx="254" cy="166" rx="7" ry="7"/>
+          <ellipse cx="128" cy="193" rx="7" ry="7"/><ellipse cx="272" cy="193" rx="7" ry="7"/>
+        </g>
+        <text x="200" y="275" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#D4AF5A" font-style="italic">Giudizio Universale · Michelangelo, 1536–1541</text>
+      </svg>
+    </div>
+    <div class="art-credit">일러스트 재현 · 원작: Cappella Sistina, Vatican</div>
+    <div class="sb"><span class="bl">📖 숨은 이야기들</span>
+      <strong>🔍 성 바르톨로메오의 가죽:</strong> 오른손엔 칼, 왼손엔 벗겨진 가죽 — 그 일그러진 얼굴이 <strong>미켈란젤로 자신의 자화상!</strong> 자신을 천국에 속한 성인으로 그렸지만, 이미 껍질만 남은 모습으로 표현한 거예요.<br><br>
+      <strong>🔍 미노스(비아조):</strong> 교황의 의전담당 비아조가 "나체가 가득한 이 그림은 성당보다 술집에 걸어야 한다"고 혹평하자, 미켈란젤로가 <strong>당나귀 귀</strong>에 뱀이 생식기를 무는 굴욕적인 모습으로 지옥 판관으로 그려 넣었어요. 1994년 복원 때 이 충격적인 디테일이 발견됐어요. 비아조가 교황에게 항의하자 교황이 "거기는 지옥이라 내 권한 밖이야"라고 웃으며 넘겼다는 일화가 유명해요.<br><br>
+      <strong>🔍 예수의 얼굴:</strong> 수염이 없어요! 당시 교회에서 논란이 됐는데, 이는 고대 아폴로 신상처럼 젊고 강건하게 표현한 거예요.<br><br>
+      <strong>🔍 나체 검열:</strong> 완성 후 수백 년에 걸쳐 제자 다니엘레 다 볼테라가 옷을 덧칠했고 "바지장인"이라는 별명을 얻었어요. 1990년대 복원으로 일부 원상복구됐어요.<br><br>
+      <strong>🔍 로댕의 영감:</strong> 오른편 절망하며 앉은 인물이 훗날 로댕의 "생각하는 사람"의 모티브가 됐어요.
+    </div>
+    <div class="pb"><span class="bl">🔍 미션</span>① 책 두 권 크기 비교 → ② 미켈란젤로 얼굴(가죽) → ③ 당나귀 귀 달린 미노스(비아조) → ④ 수염 없는 예수 — 넷 다 찾으면 성공!</div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>바티칸 박물관 · 2026년 8월 가족 관람 가이드 · 일러스트: 원작 구도 기반 재현</footer>
+
+<script>
+function toggle(card){card.classList.toggle("open")}
+</script>
+</body>
+</html>
